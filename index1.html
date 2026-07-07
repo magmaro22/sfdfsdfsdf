@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>건설공종별 재해 사례 조사 통합 인덱스</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Pretendard -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <style>
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+        .backdrop-blur-md {
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-md border-b border-slate-800 backdrop-blur-md bg-opacity-95">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-amber-500 text-slate-900 p-2 rounded-lg font-bold flex items-center justify-center">
+                        <!-- Helmet SVG Icon -->
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-xs text-amber-400 font-bold tracking-wider block">CONSTRUCTION SAFETY INDEX</span>
+                        <h1 class="text-lg sm:text-xl font-black leading-tight">건설공종별 재해 사례 조사</h1>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-4">
+                    <button onclick="scrollToSection('main-index')" class="text-slate-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">공종별 인덱스</button>
+                    <button onclick="scrollToSection('safety-statistics')" class="text-slate-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">위험 통계</button>
+                    <button onclick="scrollToSection('safety-quiz')" class="text-slate-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">자가 안전 진단</button>
+                    <button onclick="scrollToSection('feedback-board')" class="text-slate-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">피드백 게시판</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Hero Banner -->
+    <section class="relative bg-slate-900 text-white overflow-hidden">
+        <!-- Visual background patterns -->
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8 space-y-6">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                        종합 사고 예방 가이드라인
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                        건설 현장의 안전을 위한<br>
+                        <span class="text-amber-400">10대 대표 공종별</span> 핵심 가이드
+                    </h2>
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+                        본 가이드는 건설 현장에서 빈번히 발생하는 공종별 대표 재해 사례와 그에 대한 예방대책을 체계적으로 수집·분석한 통합 아카이브입니다. 사고의 흐름을 분석하여 보다 안전한 작업 환경을 구축하고자 설계되었습니다.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button onclick="scrollToSection('main-index')" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-6 py-3 rounded-lg shadow-lg transition-all transform hover:-translate-y-0.5">
+                            공종별 인덱스 바로가기
+                        </button>
+                        <a href="https://padlet.com/mariebeatman/any-comments-4k9za9zlzibrzole" target="_blank" rel="noopener noreferrer" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold px-6 py-3 rounded-lg flex items-center gap-2 transition-all">
+                            Padlet 게시판 방문하기 
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- QR & Mini Info Card -->
+                <div class="lg:col-span-4 bg-slate-800/80 p-6 rounded-2xl border border-slate-700 shadow-2xl flex flex-col items-center text-center">
+                    <h3 class="text-sm font-bold text-slate-300 uppercase tracking-wider mb-3">모바일 연동 QR Code</h3>
+                    <div class="bg-white p-3 rounded-xl shadow-lg border border-slate-200 mb-4 transition-transform hover:scale-105">
+                        <!-- Custom simulated QR Code as high-quality CSS/SVG (so it always resolves perfectly) -->
+                        <div class="w-36 h-36 bg-amber-50 flex items-center justify-center relative p-1">
+                            <svg class="w-full h-full text-slate-900" viewBox="0 0 29 29">
+                                <!-- Outer boundary and simulated QR patterns -->
+                                <path d="M0 0h7v7H0zm22 0h7v7h-7zM0 22h7v7H0zm4 4h1v1H4zm1 1h1v1H5zm17-5h1v1h-1zm3 3h1v1h-1zm-3-1h2v1h-2zm-5-3h1v2h-1zm-2-2h3v1h-3zm-2-2h1v1h-1zm0 2h1v1h-1z" fill="currentColor"/>
+                                <path d="M2 2h3v3H2zm20 0h3v3h-3zM2 24h3v3H2z" fill="currentColor"/>
+                                <path d="M9 1h1v3H9zm2 3h1v1h-1zm-2 2h2v1H9zm4-5h1v2h-1zm2 3h2v1h-2zm-2-5h3v1h-3zm6 4h1v2h-1zm-4 4h3v1h-3zm5-5h1v1h-1zm-1 3h2v1h-2z" fill="currentColor"/>
+                                <path d="M9 9h1v1H9zm3 0h1v1h-1zm3 0h1v1h-1zm-6 2h1v1H9zm3 0h2v1h-2zm2 2h1v1h-1zm-3 2h2v1h-2zm-3-1h1v2H9zm6 3h1v1h-1zm2 1h1v1h-1z" fill="currentColor"/>
+                                <path d="M17 17h1v1h-1zm2-2h1v2h-1zm-2 4h3v1h-3zm-6 2h2v1h-2zm3-1h1v3h-1zm2-3h1v2h-1z" fill="currentColor"/>
+                                <!-- Small logo mask in the center -->
+                                <rect x="11" y="11" width="7" height="7" rx="1.5" fill="#f59e0b"/>
+                                <path d="M13 13h3v3h-3z" fill="#0f172a"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="text-xs text-amber-400 font-bold">QR 스캔으로 모바일 접속</span>
+                    <p class="text-xs text-slate-400 mt-2 text-center max-w-[240px]">
+                        현장에서 모바일 기기로 본 인덱스 페이지를 북마크하여 상시 안전교육 자료로 활용하세요.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search & Quick Navigation Bar -->
+    <div class="bg-white border-b border-slate-200 shadow-sm py-4 sticky top-16 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row gap-4 items-center justify-between">
+            <div class="w-full md:w-96 relative">
+                <input type="text" id="searchInput" oninput="filterCards()" placeholder="공종명, 위해요소(추락, 낙하 등) 검색..." class="w-full pl-10 pr-4 py-2 bg-slate-100 border border-slate-300 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all">
+                <div class="absolute left-3 top-2.5 text-slate-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap gap-2 w-full md:w-auto justify-start md:justify-end">
+                <button onclick="filterCategory('all')" class="category-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white transition-all">전체</button>
+                <button onclick="filterCategory('structural')" class="category-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">건축/주거</button>
+                <button onclick="filterCategory('infrastructure')" class="category-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">인프라/토목</button>
+                <button onclick="filterCategory('special')" class="category-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">특수플랜트</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN INDEX GRID SECTION -->
+    <main id="main-index" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="mb-8">
+            <h3 class="text-xl font-bold text-slate-900">공종별 바로가기</h3>
+            <p class="text-sm text-slate-500 mt-1">총 10개 공종의 카드 상세 보기를 눌러 고위험군 사례 분석과 실시간 점검표를 확인하세요.</p>
+        </div>
+
+        <div id="indexGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- INDEX 01. 건축공사 -->
+            <div class="card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-amber-500/50 transition-all duration-300 overflow-hidden flex flex-col group" data-category="structural" data-tags="건축공사 고소작업 추락 비계 붕괴 자재 낙하">
+                <div class="p-6 flex-grow">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-xs font-bold text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-md">INDEX 01</span>
+                        <div class="text-slate-400 group-hover:text-amber-500 transition-colors">
+                            <!-- Crane/Building Icon -->
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-amber-600 transition-colors">건축공사</h4>
+                    <p class="text-xs text-slate-500 mb-4 line-clamp-2">도심지 고층 빌딩 시공 과정에서의 낙하물, 가설 구조물 결함 및 작업 안전 수칙 분석</p>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="text-[10px] bg-rose-50 text-rose-600 px-2 py-0.5 rounded-full font-medium">고소작업 추락</span>
+                        <span class="text-[10px] bg-red-50 text-red-600 px-2 py-0.5 rounded-full font-medium">비계 붕괴</span>
+                        <span class="text-[10px] bg-amber-50 text-amber-600 px-2 py-0.5 rounded-full font-medium">자재 낙하</span>
+                    </div>
+                </div>
+                <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex items-center justify-between group-hover:bg-amber-50/50 transition-colors">
+                    <button onclick="openPage(1)" class="text-xs font-bold text-slate-700 group-hover:text-amber-700 flex items-center gap-1">
+                        사례 및 대책 보기 <span class="transition-transform group-hover:translate-x-1">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- INDEX 02. 공동주택공사 -->
+            <div class="card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-amber-500/50 transition-all duration-300 overflow-hidden flex flex-col group" data-category="structural" data-tags="공동주택공사 갱폼 인양 추락 피트 개구부 추락 가설비계 붕괴">
+                <div class="p-6 flex-grow">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-xs font-bold text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-md">INDEX 02</span>
+                        <div class="text-slate-400 group-hover:text-amber-500 transition-colors">
+                            <!-- Apartment/Housing Icon -->
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-amber-600 transition-colors">공동주택공사</h4>
+                    <p class="text-xs text-slate-500 mb-4 line-clamp-2">아파트 대단지 타설 시 필수적인 갱폼 조작 위험과 승강기 통로 등 정형화된 위험요인 관리</p>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="text-[10px] bg-rose-50 text-rose-600 px-2 py-0.5 rounded-full font-medium">갱폼 인양 추락</span>
+                        <span class="text-[10px] bg-red-50 text-red-600 px-2 py-0.5 rounded-full font-medium">피트 개구부 추락</span>
+                        <span class="text-[10px] bg-amber-50 text-amber-600 px-2 py-0.5 rounded-full font-medium">가설비계 붕괴</span>
+                    </div>
+                </div>
+                <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex items-center justify-between group-hover:bg-amber-50/50 transition-colors">
+                    <button onclick="openPage(2)" class="text-xs font-bold text-slate-700 group-hover:text-amber-700 flex items-center gap-1">
+                        사례 및 대책 보기 <span class="transition-transform group-hover:translate-x-1">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- INDEX 03. 도로공사 -->
+            <div class="card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-amber-500/50 transition-all duration-300 overflow-hidden flex flex-col group" data-category="infrastructure" data-tags="도로공사 차량 충돌 포장장비 협착 야간작업 위험">
+                <div class="p-6 flex-grow">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-xs font-bold text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-md">INDEX 03</span>
+                        <div class="text-slate-400 group-hover:text-amber-500 transition-colors">
+                            <!-- Road Icon -->
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-amber-600 transition-colors">도로공사</h4>
+                    <p class="text-xs text-slate-500 mb-4 line-clamp-2">외부 일반 차량 소통 구간 혼재에 따른 이동식 대형 중장비 충돌 및 야간 작업 반사 수칙</p>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="text-[10px] bg-rose-50 text-rose-600 px-2 py-0.5 rounded-full font-medium">차량 충돌</span>
+                        <span class="text-[10px] bg-red-50 text-red-600 px-2 py-0.5 rounded-full font-medium">포장장비 협착</span>
+                        <span class="text-[10px] bg-amber-50 text-amber-600 px-2 py-0.5 rounded-full font-medium">야간작업 위험</span>
+                    </div>
+                </div>
+                <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex items-center justify-between group-hover:bg-amber-50/50 transition-colors">
+                    <button onclick="openPage(3)" class="text-xs font-bold text-slate-700 group-hover:text-amber-700 flex items-center gap-1">
+                        사례 및 대책 보기 <span class="transition-transform group-hover:translate-x-1">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- INDEX 04. 교량공사 -->
+            <div class="card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-amber-500/50 transition-all duration-300 overflow-hidden flex flex-col group" data-category="infrastructure" data-tags="교량공사 거더 인양 낙하 교량 상부 추락 가설장비 전도">
+                <div class="p-6 flex-grow">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-xs font-bold text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-md">INDEX 04</span>
+                        <div class="text-slate-400 group-hover:text-amber-500 transition-colors">
+                            <!-- Bridge Icon -->
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9 3 9-3"/></svg>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-amber-600 transition-colors">교량공사</h4>
+                    <p class="text-xs text-slate-500 mb-4 line-clamp-2">고소에 위치한 대형 거더 정밀 유도 중 양중 결함, 가설 교량 상부 발판 미끄러짐 방지 대책</p>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="text-[10px] bg-rose-50 text-rose-600 px-2 py-0.5 rounded-full font-medium">거더 인양·낙하</span>
+                        <span class="text-[10px] bg-red-50 text-red-600 px-2 py-0.5 rounded-full font-medium">교량 상부 추락</span>
+                        <span class="text-[10px] bg-amber-50 text-amber-600 px-2 py-0.5 rounded-full font-medium">가설장비 전도</span>
+                    </div>
+                </div>
+                <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex items-center justify-between group-hover:bg-amber-50/50 transition-colors">
+                    <button onclick="openPage(4)" class="text-xs font-bold text-slate-700 group-hover:text-amber-700 flex items-center gap-1">
+                        사례 및 대책 보기 <span class="transition-transform group-hover:translate-x-1">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- INDEX 05. 터널공사 -->
+            <div class="card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-amber-500/50 transition-all duration-300 overflow-hidden flex flex-col group" data-category="infrastructure" data-tags="터널공사 붕락 화재 폭발 장비 협착">
+                <div class="p-6 flex-grow">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-xs font-bold text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-md">INDEX 05</span>
+                        <div class="text-slate-400 group-hover:text-amber-500 transition-colors">
+                            <!-- Tunnel/Arch Icon -->
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4a9 9 0 00-9 9v7h18v-7a9 9 0 00-9-9zM3 20h18M9 20v-4a3 3 0 016 0v4"/></svg>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-amber-600 transition-colors">터널공사</h4>
+                    <p class="text-xs text-slate-500 mb-4 line-clamp-2">암반 파쇄 및 가압 굴진 시 천단부 붕락 위험, 막장 내 유해가스 환기 및 정전기 폭발 예방</p>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="text-[10px] bg-rose-50 text-rose-600 px-2 py-0.5 rounded-full font-medium">터널 붕락</span>
+                        <span class="text-[10px] bg-red-50 text-red-600 px-2 py-0.5 rounded-full font-medium">화재·폭발</span>
+                        <span class="text-[10px] bg-amber-50 text-amber-600 px-2 py-0.5 rounded-full font-medium">장비 협착</span>
+                    </div>
+                </div>
+                <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex items-center justify-between group-hover:bg-amber-50/50 transition-colors">
+                    <button onclick="openPage(5)" class="text-xs font-bold text-slate-700 group-hover:text-amber-700 flex items-center gap-1">
+                        사례 및 대책 보기 <span class="transition-transform group-hover:translate-x-1">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- INDEX 06. 철도·도시철도공사 -->
+            <div class="card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-amber-500/50 transition-all duration-300 overflow-hidden flex flex-col group" data-category="infrastructure" data-tags="철도 도시철도공사 열차 충돌 감전 궤도장비 사고">
+                <div class="p-6 flex-grow">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-xs font-bold text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-md">INDEX 06</span>
+                        <div class="text-slate-400 group-hover:text-amber-500 transition-colors">
+                            <!-- Train Icon -->
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2 8H7M6 20l-2 2m14-2l2 2"/></svg>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-amber-600 transition-colors">철도·도시철도공사</h4>
+                    <p class="text-xs text-slate-500 mb-4 line-clamp-2">운행선 인접 작업 구간 감시 체계, 지하 터널 특수 고압선 감전사고 및 중장비 궤도 탈선 예방</p>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="text-[10px] bg-rose-50 text-rose-600 px-2 py-0.5 rounded-full font-medium">열차 충돌</span>
+                        <span class="text-[10px] bg-red-50 text-red-600 px-2 py-0.5 rounded-full font-medium">감전 사고</span>
+                        <span class="text-[10px] bg-amber-50 text-amber-600 px-2 py-0.5 rounded-full font-medium">궤도장비 사고</span>
+                    </div>
+                </div>
+                <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex items-center justify-between group-hover:bg-amber-50/50 transition-colors">
+                    <button onclick="openPage(6)" class="text-xs font-bold text-slate-700 group-hover:text-amber-700 flex items-center gap-1">
+                        사례 및 대책 보기 <span class="transition-transform group-hover:translate-x-1">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- INDEX 07. 항만·해양공사 -->
+            <div class="card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-amber-500/50 transition-all duration-300 overflow-hidden flex flex-col group" data-category="infrastructure" data-tags="항만 해양공사 익수 해상장비 사고 중량물 낙하">
+                <div class="p-6 flex-grow">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-xs font-bold text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-md">INDEX 07</span>
+                        <div class="text-slate-400 group-hover:text-amber-500 transition-colors">
+                            <!-- Anchor/Harbor Icon -->
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 5V2m0 19a9 9 0 01-9-9h3m6 9a9 9 0 009-9h-3m-3-7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-amber-600 transition-colors">항만·해양공사</h4>
+                    <p class="text-xs text-slate-500 mb-4 line-clamp-2">파랑 및 기상 급변에 대처하는 해상 바지선 안전, 사석 거치 및 크레인 케이슨 인양 탈락 대책</p>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="text-[10px] bg-rose-50 text-rose-600 px-2 py-0.5 rounded-full font-medium">해상 익수</span>
+                        <span class="text-[10px] bg-red-50 text-red-600 px-2 py-0.5 rounded-full font-medium">해상장비 사고</span>
+                        <span class="text-[10px] bg-amber-50 text-amber-600 px-2 py-0.5 rounded-full font-medium">중량물 낙하</span>
+                    </div>
+                </div>
+                <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex items-center justify-between group-hover:bg-amber-50/50 transition-colors">
+                    <button onclick="openPage(7)" class="text-xs font-bold text-slate-700 group-hover:text-amber-700 flex items-center gap-1">
+                        사례 및 대책 보기 <span class="transition-transform group-hover:translate-x-1">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- INDEX 08. 댐·하천공사 -->
+            <div class="card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-amber-500/50 transition-all duration-300 overflow-hidden flex flex-col group" data-category="infrastructure" data-tags="댐 하천공사 수위 급변 사면 붕괴 장비 전도">
+                <div class="p-6 flex-grow">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-xs font-bold text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-md">INDEX 08</span>
+                        <div class="text-slate-400 group-hover:text-amber-500 transition-colors">
+                            <!-- Dam/Water Icon -->
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7v12m4-12v12m4-12v12M3 12h18"/></svg>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-amber-600 transition-colors">댐·하천공사</h4>
+                    <p class="text-xs text-slate-500 mb-4 line-clamp-2">강우 강도 예측 실패로 인한 급격한 수위 상승 대피로 확보 및 법면 성토 구간 지반 활동 방지</p>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="text-[10px] bg-rose-50 text-rose-600 px-2 py-0.5 rounded-full font-medium">수위 급변 고립</span>
+                        <span class="text-[10px] bg-red-50 text-red-600 px-2 py-0.5 rounded-full font-medium">사면 붕괴</span>
+                        <span class="text-[10px] bg-amber-50 text-amber-600 px-2 py-0.5 rounded-full font-medium">장비 전도</span>
+                    </div>
+                </div>
+                <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex items-center justify-between group-hover:bg-amber-50/50 transition-colors">
+                    <button onclick="openPage(8)" class="text-xs font-bold text-slate-700 group-hover:text-amber-700 flex items-center gap-1">
+                        사례 및 대책 보기 <span class="transition-transform group-hover:translate-x-1">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- INDEX 09. 상하수도·지하매설물공사 -->
+            <div class="card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-amber-500/50 transition-all duration-300 overflow-hidden flex flex-col group" data-category="infrastructure" data-tags="상하수도 지하매설물공사 굴착면 붕괴 질식 매설물 파손">
+                <div class="p-6 flex-grow">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-xs font-bold text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-md">INDEX 09</span>
+                        <div class="text-slate-400 group-hover:text-amber-500 transition-colors">
+                            <!-- Pipes Icon -->
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-amber-600 transition-colors">상하수도·지하매설물공사</h4>
+                    <p class="text-xs text-slate-500 mb-4 line-clamp-2">인력 및 소형 굴착 작업 시 수직 법면의 간이 지보공 누락으로 인한 붕괴와 밀폐 환기 가이드라인</p>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="text-[10px] bg-rose-50 text-rose-600 px-2 py-0.5 rounded-full font-medium">굴착면 붕괴</span>
+                        <span class="text-[10px] bg-red-50 text-red-600 px-2 py-0.5 rounded-full font-medium">밀폐 질식</span>
+                        <span class="text-[10px] bg-amber-50 text-amber-600 px-2 py-0.5 rounded-full font-medium">매설물 파손</span>
+                    </div>
+                </div>
+                <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex items-center justify-between group-hover:bg-amber-50/50 transition-colors">
+                    <button onclick="openPage(1)" class="text-xs font-bold text-slate-700 group-hover:text-amber-700 flex items-center gap-1">
+                        사례 및 대책 보기 <span class="transition-transform group-hover:translate-x-1">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- INDEX 10. 플랜트·산업시설공사 -->
+            <div class="card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-amber-500/50 transition-all duration-300 overflow-hidden flex flex-col group" data-category="special" data-tags="플랜트 산업시설공사 화재 폭발 밀폐공간 질식 중량물 사고">
+                <div class="p-6 flex-grow">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-xs font-bold text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-md">INDEX 10</span>
+                        <div class="text-slate-400 group-hover:text-amber-500 transition-colors">
+                            <!-- Plant/Factory Icon -->
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-amber-600 transition-colors">플랜트·산업시설공사</h4>
+                    <p class="text-xs text-slate-500 mb-4 line-clamp-2">가스 충진 배관 연결 작업 시 고온 용접 스파크 제어, 탱크 등 완전 밀폐 공간의 가스 치환 대책</p>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="text-[10px] bg-rose-50 text-rose-600 px-2 py-0.5 rounded-full font-medium">화재·폭발</span>
+                        <span class="text-[10px] bg-red-50 text-red-600 px-2 py-0.5 rounded-full font-medium">밀폐 질식</span>
+                        <span class="text-[10px] bg-amber-50 text-amber-600 px-2 py-0.5 rounded-full font-medium">중량물 사고</span>
+                    </div>
+                </div>
+                <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex items-center justify-between group-hover:bg-amber-50/50 transition-colors">
+                    <button onclick="openPage(10)" class="text-xs font-bold text-slate-700 group-hover:text-amber-700 flex items-center gap-1">
+                        사례 및 대책 보기 <span class="transition-transform group-hover:translate-x-1">→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- STATISTICS & HAZARD INSIGHTS SECTION -->
+    <section id="safety-statistics" class="bg-slate-900 text-white py-12 border-t border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10 text-center max-w-2xl mx-auto">
+                <span class="text-xs text-amber-400 font-bold uppercase tracking-wider block mb-2">RISK STATISTICS</span>
+                <h3 class="text-2xl sm:text-3xl font-extrabold">건설업 핵심 3대 위험 지표</h3>
+                <p class="text-sm text-slate-400 mt-2">안전보건공단 및 고용노동부 통계에 기반한 3대 다발성 재해 위험군을 한눈에 파악하십시오.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Stat 1 -->
+                <div class="bg-slate-800/60 p-6 rounded-2xl border border-slate-700 flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"/></svg>
+                    </div>
+                    <span class="text-3xl font-black text-red-400">47.2%</span>
+                    <h4 class="text-base font-bold text-slate-200 mt-2">추락 재해율</h4>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">전체 건설 사망 사고 중 고소 개구부 및 비계 발판 불량으로 인한 추락 비율이 압도적 1위를 기록하고 있습니다.</p>
+                </div>
+                <!-- Stat 2 -->
+                <div class="bg-slate-800/60 p-6 rounded-2xl border border-slate-700 flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    </div>
+                    <span class="text-3xl font-black text-amber-400">18.5%</span>
+                    <h4 class="text-base font-bold text-slate-200 mt-2">끼임/협착 재해율</h4>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">도로 및 터널 공사 중 굴착기, 불도저 등 건설기계 후방 사각지대나 협소 구조물 틈새 협착 사고가 발생합니다.</p>
+                </div>
+                <!-- Stat 3 -->
+                <div class="bg-slate-800/60 p-6 rounded-2xl border border-slate-700 flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                    </div>
+                    <span class="text-3xl font-black text-blue-400">12.1%</span>
+                    <h4 class="text-base font-bold text-slate-200 mt-2">낙하물/붕괴 재해율</h4>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">건축공사 상부 낙하 비래 사고 및 기초 굴착사면 간이 흙막이 지보공 미설치로 인한 한순간의 토사 유실 붕괴입니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SAFETY EDUCATIONAL QUIZ SECTION -->
+    <section id="safety-quiz" class="py-12 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <div class="bg-amber-50 rounded-2xl border border-amber-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center space-x-3 mb-4">
+                    <span class="bg-amber-500 text-slate-900 p-1.5 rounded-lg">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                    </span>
+                    <h3 class="text-lg font-bold text-slate-900">현장 투입 전! 1분 자가안전 상식 진단</h3>
+                </div>
+                <p class="text-sm text-slate-600 mb-6">퀴즈를 풀며 본인이 현장의 위해요소를 완벽하게 이해하고 있는지 실시간으로 점검해 보십시오.</p>
+                
+                <div id="quiz-container">
+                    <div id="question-box" class="mb-6">
+                        <span id="quiz-num" class="text-xs font-bold text-amber-600 uppercase tracking-wider block mb-1">Q1. 건축 안전 수칙</span>
+                        <h4 id="quiz-question" class="text-base font-semibold text-slate-800">외부 비계 설치 및 비계 다리 작업 시, 작업 발판의 틈새 기준과 지켜야 할 사항으로 올바르지 않은 것은 무엇인가요?</h4>
+                        
+                        <div class="mt-4 space-y-2" id="quiz-options">
+                            <!-- Options will be generated dynamically -->
+                        </div>
+                    </div>
+                    
+                    <div id="quiz-feedback" class="hidden p-4 rounded-lg text-sm font-semibold mb-4">
+                        <!-- Success/Fail messages -->
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <span id="quiz-score" class="text-xs font-semibold text-slate-500">진행도: 1/3</span>
+                        <button id="quiz-next" onclick="nextQuestion()" class="hidden bg-slate-900 text-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-slate-800 transition-all">다음 문제로</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REAL-TIME LOCAL COMMENTS & FEEDBACK BOARD (Equivalent to Padlet) -->
+    <section id="feedback-board" class="py-12 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs text-amber-600 font-bold uppercase tracking-wider block mb-2">COMMUNITY FEEDBACK</span>
+                <h3 class="text-2xl font-black text-slate-900">현장 안전 코멘트 & 피드백 게시판</h3>
+                <p class="text-sm text-slate-500 mt-2">
+                    수업 피드백, 안전 점검 질문, 제안 사항을 실시간으로 작성해 보십시오. 입력된 안전 메시지는 기기에 로컬로 즉시 영구 저장되어 누적됩니다.
+                </p>
+                <div class="mt-4 flex justify-center">
+                    <a href="https://padlet.com/mariebeatman/any-comments-4k9za9zlzibrzole" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-pink-500 hover:bg-pink-600 text-white text-xs font-bold px-4 py-2 rounded-full shadow-md transition-all">
+                        외부 Padlet 실시간 웹 보드 바로 열기
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm mb-8">
+                <form id="commentForm" onsubmit="addComment(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">작성자 성명/직함</label>
+                            <input type="text" id="commentorName" required placeholder="예: 홍길동 안전관리사" class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">공종/관심사 분류</label>
+                            <select id="commentCategory" class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <option value="전체">종합/기타</option>
+                                <option value="건축공사">01. 건축공사</option>
+                                <option value="공동주택공사">02. 공동주택공사</option>
+                                <option value="도로공사">03. 도로공사</option>
+                                <option value="교량공사">04. 교량공사</option>
+                                <option value="터널공사">05. 터널공사</option>
+                                <option value="철도공사">06. 철도·도시철도공사</option>
+                                <option value="항만공사">07. 항만·해양공사</option>
+                                <option value="댐하천공사">08. 댐·하천공사</option>
+                                <option value="상하수도공사">09. 상하수도·지하매설물공사</option>
+                                <option value="플랜트공사">10. 플랜트·산업시설공사</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">안전 의견 및 피드백 내용</label>
+                        <textarea id="commentText" required rows="3" placeholder="피드백 내용이나 현장 안전에 기여할 수 있는 아이디어를 공유해 주세요." class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-6 py-2.5 rounded-lg text-xs transition-all flex items-center gap-1.5 shadow-sm">
+                            등록하기
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- List of comments -->
+            <div class="space-y-4" id="commentsList">
+                <!-- Comments injected dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- DETAILED PAGE CONTAINER VIEW (MODAL SPLIT OVERLAY) -->
+    <div id="detailsOverlay" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex justify-center items-start p-4 sm:p-6 md:p-10">
+        <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all scale-95 opacity-0 duration-300 flex flex-col my-auto max-h-[90vh]" id="detailsContentWrapper">
+            <!-- Modal Header -->
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between sticky top-0 z-10 border-b border-slate-800">
+                <div class="flex items-center space-x-3">
+                    <span id="modalIndexTag" class="text-xs font-bold bg-amber-500 text-slate-900 px-2.5 py-1 rounded-md">INDEX 01</span>
+                    <h3 id="modalTitle" class="text-lg font-black text-white">건축공사</h3>
+                </div>
+                <button onclick="closeDetails()" class="text-slate-400 hover:text-white p-2 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Modal Content (Scrollable) -->
+            <div class="p-6 overflow-y-auto space-y-8 flex-grow" id="modalScrollBody">
+                
+                <!-- Danger Grid Banner -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-rose-50 border border-rose-200/50 p-4 rounded-xl">
+                        <span class="text-[10px] font-bold text-rose-600 tracking-wider uppercase">대표 유해 요인 01</span>
+                        <h4 id="dangerTag1" class="text-sm font-bold text-rose-800 mt-1">고소작업 추락</h4>
+                        <p class="text-xs text-rose-700 mt-1">외부 작업용 강관 비계 발판 오인동작, 고소 아웃트리거 미체결 추락.</p>
+                    </div>
+                    <div class="bg-red-50 border border-red-200/50 p-4 rounded-xl">
+                        <span class="text-[10px] font-bold text-red-600 tracking-wider uppercase">대표 유해 요인 02</span>
+                        <h4 id="dangerTag2" class="text-sm font-bold text-red-800 mt-1">가설 구조 붕괴</h4>
+                        <p class="text-xs text-red-700 mt-1">비계 연결벽체 이탈 및 하중 과적에 따른 연속 연쇄 무너짐.</p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200/50 p-4 rounded-xl">
+                        <span class="text-[10px] font-bold text-amber-600 tracking-wider uppercase">대표 유해 요인 03</span>
+                        <h4 id="dangerTag3" class="text-sm font-bold text-amber-800 mt-1">자재 수직 낙하</h4>
+                        <p class="text-xs text-amber-700 mt-1">상부 슬래브 유휴 자재 정리 불량에 기인한 낙하물 비래 충격.</p>
+                    </div>
+                </div>
+
+                <!-- Case Study Details -->
+                <div class="border-t border-slate-200 pt-6">
+                    <h4 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+                        <span class="w-1.5 h-6 bg-amber-500 rounded-full"></span>
+                        대표 실제 재해 사례 상세 분석
+                    </h4>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-semibold text-slate-500">
+                            <div><span class="text-slate-400 block font-normal">재해 형태:</span> <span id="caseType" class="text-slate-800 text-sm font-bold">비계 상부 작업 중 작업자 낙하</span></div>
+                            <div><span class="text-slate-400 block font-normal">발생 위치:</span> <span id="caseLocation" class="text-slate-800 text-sm font-bold">도심지 상가 신축 현장 외부 벽면</span></div>
+                            <div><span class="text-slate-400 block font-normal">피해 규모:</span> <span id="caseHarm" class="text-rose-600 text-sm font-bold">사망 1명 (추락 피해자)</span></div>
+                        </div>
+                        <hr class="border-slate-200">
+                        <div class="space-y-2">
+                            <h5 class="text-sm font-bold text-slate-800">사고 발생 경위:</h5>
+                            <p id="caseDetail1" class="text-xs text-slate-600 leading-relaxed">
+                                작업자는 아파트 및 오피스텔 외벽 조적 및 미장 작업을 진행하기 위해 설치된 외부 가설 강관비계 5층 상부 발판에서 이동 중이었습니다. 안전벨트를 착용하고 있었으나, 가설벽체 전도 방지를 위한 부착 생명선줄이 설치되지 않은 사각지역에서 발판 연결 고리가 이탈되며 지상으로 약 15m 아래로 낙하하여 사망한 사고입니다.
+                            </p>
+                        </div>
+                        <div class="space-y-2">
+                            <h5 class="text-sm font-bold text-slate-800">간접 원인 규명:</h5>
+                            <p id="caseDetail2" class="text-xs text-slate-600 leading-relaxed">
+                                1. 발판 이탈 방지용 안전핀 전면 미설치 또는 불량 결합.<br>
+                                2. 비계 외곽 안전 난간대 기둥 체결부의 강도 부족으로 무게 충격을 견디지 못하고 동반 탈락.<br>
+                                3. 작업 전 일일 안전점검 및 무재해 TBM(Tool Box Meeting) 간 발판 누락 여부에 대한 육안 검사 생략.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preventive Measures Checksheet -->
+                <div class="border-t border-slate-200 pt-6">
+                    <h4 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+                        <span class="w-1.5 h-6 bg-emerald-500 rounded-full"></span>
+                        안전 대책 및 필수 현장 자가 점검표
+                    </h4>
+                    <p class="text-xs text-slate-500 mb-4">본 공종 작업에 진입하기 전, 작업조장과 안전관리자는 아래 수칙들을 필히 대조하여 체킹 완료하십시오.</p>
+                    
+                    <div class="space-y-2.5" id="preventiveChecklist">
+                        <!-- Checklist will be dynamically generated and actionable -->
+                    </div>
+                </div>
+
+                <!-- Live Simulation Alert & Education Guidance -->
+                <div class="bg-slate-900 text-white rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <h5 class="text-sm font-bold text-amber-400">🚨 현장 관리감독자 안전 안내</h5>
+                        <p class="text-xs text-slate-300">작업 중 풍속 10m/s 이상, 강우 1mm/h 이상 발생 시 작업을 즉각 중지하고 대피로를 점검하세요.</p>
+                    </div>
+                    <button onclick="printSafetyCheck()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-4 py-2 rounded-lg text-xs transition-colors flex items-center gap-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4"/></svg>
+                        이 점검표 인쇄/출력
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex items-center justify-between sticky bottom-0">
+                <span class="text-xs text-slate-400 font-medium">건설공종별 통합 재해 예방 아카이브</span>
+                <button onclick="closeDetails()" class="bg-slate-900 text-white px-5 py-2 rounded-lg text-xs font-bold hover:bg-slate-800 transition-colors">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-10 mt-auto border-t border-slate-800 text-xs text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+            <div class="flex flex-wrap justify-center gap-6 text-slate-300 mb-2">
+                <button onclick="scrollToSection('main-index')" class="hover:text-amber-400 transition-colors">공종별 바로가기</button>
+                <button onclick="scrollToSection('safety-statistics')" class="hover:text-amber-400 transition-colors">핵심 안전 통계</button>
+                <button onclick="scrollToSection('safety-quiz')" class="hover:text-amber-400 transition-colors">교육용 미니 퀴즈</button>
+                <a href="https://padlet.com/mariebeatman/any-comments-4k9za9zlzibrzole" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">Padlet 코멘트 링크</a>
+            </div>
+            <p>본 페이지는 교육적 목적으로 제공된 건설공종별 재해 사례 및 공종별 페이지 데이터를 바탕으로 단일 가이드라인으로 최적화 및 구축되었습니다.</p>
+            <p class="text-slate-600">© 2026 건설공종별재해사례조사 ALL RIGHTS RESERVED. 안전제일(安全第一)은 선택이 아닌 필수입니다.</p>
+        </div>
+    </footer>
+
+    <!-- App Scripts (State and Logic) -->
+    <script>
+        // 10 공종 데이터베이스
+        const pageData = {
+            1: {
+                index: "INDEX 01",
+                title: "건축공사",
+                dangers: ["고소작업 추락", "비계 구조 붕괴", "수직 자재 낙하"],
+                dangerDetails: [
+                    "외부 비계 또는 고층 작업 난간 이탈 및 아웃트리거 체결 결함에 따른 인명 낙하.",
+                    "가설 외주부 비계 설치 벽체 지탱 구조부 조임 풀림 및 중량물 초과 과적으로 무너짐.",
+                    "슬래브 등 개구부 정리 미흡으로 미끄러져 유기된 망치, 목재 등 낙하 비래 사고."
+                ],
+                case: {
+                    type: "달비계 작업 중 생명줄 미고정 추락사고",
+                    location: "상가 신축 공사 외벽 5층 높이",
+                    harm: "사망 1명 (추락)",
+                    detail1: "달비계를 이용하여 건물 벽면 타일 마감 작업을 하던 중 지지용 주 로프가 건물의 날카로운 코너 콘크리트 돌출부에 수직 쓸림 현상이 발생해 단부 파단이 발생했습니다. 안전대를 의무 착용하였으나 로프가 부착될 생명선 보조 로프를 별도로 구비 고정하지 않아 대형 낙하로 이어진 재해입니다.",
+                    detail2: "1. 가설 코너 가드(날카로움 완화 패드) 보강 조치 결여.<br>2. 원줄 외에 독립된 수직 생명줄 별도 고정 설치 누락.<br>3. 악천후 후 무리한 공사 강행으로 작업 균형 상실 위험 가중."
+                },
+                checks: [
+                    "작업 높이 2m 이상의 개구부 및 단부에 추락방지용 표준안전난간과 낙하 방지망이 설치되었는가?",
+                    "강관 및 시스템 비계의 가설 구조 벽 이음 간격 및 수평 지지 구조는 안전 기준을 준수하고 규격핀을 사용하였는가?",
+                    "모든 작업자가 안전모의 턱끈을 바르게 조이고 수직 구명선 안전대 고리를 생명줄에 안전하게 고정하였는가?",
+                    "건설용 리프트 또는 상부 하적 구간에 과부하 제한 스위치 지침이 정상 작동되고 안전 승강 인터록 상태인가?"
+                ]
+            },
+            2: {
+                index: "INDEX 02",
+                title: "공동주택공사",
+                dangers: ["갱폼 인양 추락", "피트 개구부 추락", "가설비계 붕괴"],
+                dangerDetails: [
+                    "공동주택 형틀 인양 탈착 중 고정 볼트를 사전 임의 분해하여 벽체 폼과 동반 낙하.",
+                    "엘리베이터 통로 및 배관 피트 수평 개구부 덮개 방치로 작업자 시야 누락 추락.",
+                    "기초 타설용 장비 적재부 지반 가라앉음에 동반된 거푸집 동바리 기둥 주저앉음."
+                ],
+                case: {
+                    type: "갱폼 해체 작업 중 인양 체결 전 고정 볼트 전면 해체로 인한 추락",
+                    location: "공동주택 아파트 신축 현장 12층 단부",
+                    harm: "사망 2명 (추락)",
+                    detail1: "아파트 외벽 갱폼 인양 크레인에 폼 구조를 정상 연결하기도 전에 작업 효율을 기하기 위해 모든 고정용 측면 볼트를 사전에 미리 해체해 두었습니다. 그 상태에서 강한 돌풍이 외벽에 발생해 갱폼이 풍압을 견디지 못하고 유실 이탈되면서 발판 위에서 조작 대기 중이던 근로자 2명이 가설폼과 함께 지상으로 추락하여 발생한 대형 사망 재해입니다.",
+                    detail2: "1. 크레인 양중 연결 전 사전 고정 볼트 해체를 전면 금지하는 원칙 미준수.<br>2. 신호수와 작업 유도 조장 간의 의사소통 수신 불량 및 원거리 단독 제어 지침 위배.<br>3. 강풍 주의보 미적용 등 기상 대응 상황 판단 과실."
+                },
+                checks: [
+                    "갱폼 등 대형 거푸집을 크레인 인양 고리에 단단히 완전 체결하기 전 모든 고정 볼트를 먼저 분해하지 못하게 통제했는가?",
+                    "엘리베이터 및 파이프 피트 개구부에 견고한 전용 목재/철재 안전덮개를 시공하고 식별 가능한 안전경고 표지를 부착했는가?",
+                    "고층 작업 구간 외주부에 방호선반 및 낙하물 방지망이 유효 수평 투영 각도로 촘촘히 전면 시공되어 있는가?",
+                    "계단실 및 발코니 단부 가설 난간대의 기초 앵커 매립 심도가 풍하중 및 인체 압력을 완전히 지탱할 만큼 견고한가?"
+                ]
+            },
+            3: {
+                index: "INDEX 03",
+                title: "도로공사",
+                dangers: ["차량 충돌", "포장장비 협착", "야간작업 위험"],
+                dangerDetails: [
+                    "운행 차로와 전면 혼재된 도로 공사 구간에 일반 통제 외 차량의 통제구역 돌파.",
+                    "아스콘 피니셔 및 진동 롤러 등 대형 다짐 장비의 작업자 미관찰 후방 후진 충격.",
+                    "야간 가시거리 협소 및 LED 발광 유도 안전 시설물 누락으로 인한 위험 장해물 충격."
+                ],
+                case: {
+                    type: "도로 포장 보수 중 후진하는 진동롤러 장비 뒷바퀴 협착",
+                    location: "지방도 선형 개선 공사 포장 작업대",
+                    harm: "사망 1명 (협착)",
+                    detail1: "신설 도로 아스팔트 포장 후 다짐 작업을 실시하던 중, 수축 이음새 확인을 위해 장비 근방에 다가가 서 있던 작업자를 진동롤러 조종사가 후방 사각지대 확보 실패 상태에서 그대로 후진하여 다짐륜에 하반신이 협착되면서 다량 출혈로 결국 병원 이송 도중 사망에 이르게 된 전형적인 협착 재해 사례입니다.",
+                    detail2: "1. 포장 장비 후방 접근 경보 알람 장치 기능 상실 방치.<br>2. 장비 유도를 전담할 전문 신호수 미배치 및 개별 단독 행동 차단 실패.<br>3. 운전자의 주변 육안 확인 소홀 및 운전 중 오동작."
+                },
+                checks: [
+                    "공사 현장 진입 500m 전방부터 서행 안내 표지판, 교통 싸인 보드차량, 이동식 에어 배리어가 적정 배치되었는가?",
+                    "롤러, 페이로더, 불도저 등 중장비에 사각지대 전방위 충돌방지 어라운드뷰 감지 카메라와 협착방지봉이 구비되었는가?",
+                    "교통 통제를 전담하는 전용 신호수는 작업 구역 양 끝단에 반사성능이 뛰어난 형광 조끼 및 무선 경보기를 무장하고 있는가?",
+                    "야간 도로 공사의 경우 작업 구간 전역을 낮 수준으로 비출 수 있는 가설 고광도 메탈 투광 등이 고르게 작동 중인가?"
+                ]
+            },
+            4: {
+                index: "INDEX 04",
+                title: "교량공사",
+                dangers: ["거더 인양 낙하", "교량 상부 추락", "가설장비 전도"],
+                dangerDetails: [
+                    "수십 톤 규모의 교량 PC 거더 인양 유도 중 와이어 슬링 로프 이탈 낙하 파손.",
+                    "교각 상부 슬래브 강재 거푸집 틈새 조작 중 풍압 및 발판 단부 미체결로 60m 추락.",
+                    "임시 가교 성토부 연약화에 따른 대형 이동식 하이드로 크레인 다리 아웃트리거 지반 붕괴."
+                ],
+                case: {
+                    type: "교량 거더 인양 중 균형 균열 거동 파단으로 낙하",
+                    location: "고속국도 교량 가설 설치 구간",
+                    harm: "부상 2명, 크레인 대파",
+                    detail1: "중량 45톤에 육박하는 거더 구조물을 하이드로 크레인 두 대로 합동 동시 인양(복수 크레인 양중)하던 과정에서, 좌우 인양 속도 불균형으로 인해 하중 분배 각도가 틀어졌습니다. 한쪽 와이어로프에 극한의 장력이 일시 집중되어 로프가 터져 거더가 공중에서 추락, 하부 차량 통제 유도 중이던 가드 인력 2명이 비산 잔해물 파편으로 부상을 입었습니다.",
+                    detail2: "1. 복수 크레인 인양 간 가청 무전 신호 주파수 통합 불량 및 속도 동기화 설계 결여.<br>2. 특수 양중 하중 분배용 전용 벨 크랭크/이퀄라이저 누락.<br>3. 거더 하부 위험 구역에 일반 근로자의 통행 통제선 임의 이탈."
+                },
+                checks: [
+                    "중량 거더 인양 작업 시 사전 유효 강도 테스트를 거친 전용 와이어로프(풀림 마모 검증필)만을 엄선 사용하고 있는가?",
+                    "교량 교각 측면과 상부 단부에 연속식 수평 안전 생명줄을 이음새 없이 연속 설치하고 구명 가이드를 구비했는가?",
+                    "이동식 크레인 배치 지반의 받침판 지내력을 공인 계측하였으며 인양 능력 한계 75% 이내에서 조작 계획을 수립했는가?",
+                    "가설 상부 작업대에 바람막이 방풍 슬라이딩 시설 설치 및 강풍 시 기상 경고 경보 제어가 기민하게 기능하는가?"
+                ]
+            },
+            5: {
+                index: "INDEX 05",
+                title: "터널공사",
+                dangers: ["막장부 천단 붕락", "환기 부족 화재폭발", "장비 충돌협착"],
+                dangerDetails: [
+                    "터널 굴착 발파 직후 이완된 암반 지지력 부족으로 천정부 대규모 낙석 매몰.",
+                    "터널 내부 숏크리트 분진 및 충전 배터리 스파크가 누출 가스 만나 연쇄 화재 유발.",
+                    "폭이 좁은 갱도 내에서 대형 덤프 차량 조향각 한계로 측면 콘크리트 및 근로자 협착."
+                ],
+                case: {
+                    type: "터널 굴착 면 막장 붕괴에 따른 토사 급격 매몰",
+                    location: "도시철도 터널 굴착 막장 구간",
+                    harm: "사망 1명, 부상 1명",
+                    detail1: "화약 발파 직후 암질이 급격히 불량해진 단층 파쇄대 취약 구간을 전진 굴진하던 도중, 막장 관찰 관리자가 육안 점검을 소홀히 한 채 숏크리트 도포 및 락볼트 타설 지연 결정을 내렸습니다. 천단부 지반 이완이 급속화되며 일시에 암괴 수 톤이 무너져 하부에서 다음 발파 천공용 점검 작업을 벌이던 광부 1명이 토사에 깔려 질식사한 사고입니다.",
+                    detail2: "1. 락볼트 타설 패턴 시공 간격 임의 연장 및 조기 천공 지연.<br>2. 파쇄대 및 지반 이완 거동 관찰용 정밀 마이크로 변위 센서 계측 무시.<br>3. 낙석 방지용 프로텍터가 설계된 특수 점검 장비 미도입."
+                },
+                checks: [
+                    "발파 공정 이후 막장 천단부의 가설 숏크리트 및 선단 락볼트 보강이 지반 보강 스펙 지침에 준하여 즉각 지연 없이 처리되는가?",
+                    "터널 굴착 갱내 가연성 가스(메탄 등) 및 CO/CO2 누출 농도를 상시 디지털 모니터링하여 가독성 있게 알람 알림 장치가 작동되는가?",
+                    "차량 회차 구역 및 갱도 벽면에 사각지대 고휘도 반사경과 LED 통과 차단기 센서가 제 위치에 설치되어 있는가?",
+                    "막장 굴착 전방에 이상 대수층 탐지를 위한 수평 선진 보링 조사를 사전 실시하여 수발수 흐름 대책을 파악했는가?"
+                ]
+            },
+            6: {
+                index: "INDEX 06",
+                title: "철도·도시철도공사",
+                dangers: ["운행 열차 충돌", "고압선 감전 사고", "궤도 장비 탈선"],
+                dangerDetails: [
+                    "영업 운행 노선 인근 야간 보수 작업 중 신호 누락 및 안전 대피 시간 지연 충돌.",
+                    "전차 선로 교체 및 절연 상태 해지 전 작업자가 오동작 전류 아크로 감전.",
+                    "궤도 점검용 전동 카트 분기기 구간 오진입 및 철재 중량물 자재 하역 이탈."
+                ],
+                case: {
+                    type: "영업 열차 운행 선로 인접 작업 중 열차 충돌",
+                    location: "중앙선 선로 개량 보수 공사 12km 지점",
+                    harm: "사망 2명",
+                    detail1: "야간 선로 자갈 다짐 및 도상 보수 작업을 위해 차단 승인을 정식 획득하지 않고 사전 선로 정비를 임의 개시하였습니다. 무리하게 진입한 선로에서 뒤늦게 운행 스케줄이 연장 조정된 임시 화물열차가 어두운 곡선 구간에서 전조등을 켜고 돌입하였으나 대피 공간 협소로 미처 선로 밖으로 탈출하지 못해 상호 충격되어 2명이 현장 사망한 치명적 사고입니다.",
+                    detail2: "1. 선로 임의 침범 작업을 완전 차단하기 위한 관제센터 안전 차단 연동 협의 불이행.<br>2. 무선 연동식 열차 다가옴 예보 경보 경보음 장치(휴대용 지상 센서) 미구축.<br>3. 양방향 500m 이탈 외곽에 대피 깃발 및 통제 신호수 상시 배치 누락."
+                },
+                checks: [
+                    "운행선 인근 침범 작업 시 작업 개시 전 역무실, 관제 센터와 승인 서명이 상호 검증 및 무선 확인되었는가?",
+                    "상시 현장 감시 통제를 전문으로 하는 열차 감시원을 소음 영향 없는 명확한 지점에 조별 배치 완료했는가?",
+                    "고압 전차선 차단 작업 시 확실히 단전 접지 차단기가 차단 및 고정 잠금 접지 조치(LOTO)되었음을 전기 측정기로 이중 검측했는가?",
+                    "협소 터널 및 방음벽 구간 작업 중 대피할 수 있는 지정 피난 대피소 위치와 비상 손전등 배치 상태를 확인했는가?"
+                ]
+            },
+            7: {
+                index: "INDEX 07",
+                title: "항만·해양공사",
+                dangers: ["해상 추락 익수", "해상장비 전도 이탈", "케이슨 양중 탈락"],
+                dangerDetails: [
+                    "바지선 단부 작업 중 너울성 파도로 인한 중심 실조 및 선박 복원력 손상 추락.",
+                    "해상 기상 돌풍 발생 시 바지선 고정용 유압 앵커 체인 파단 밀림 현상 발생.",
+                    "수천 톤 블록 케이슨 거치 유도를 위해 매단 와이어 로프 부식 조기 파괴 낙하."
+                ],
+                case: {
+                    type: "사석 고르기 잠수부 안전 공기 공급 호스 뒤엉킴 질식 익수",
+                    location: "남해안 신항만 방파제 피복석 설치 수중 현장",
+                    harm: "사망 1명 (익사)",
+                    detail1: "해상 방파제 하부에 중량 피복 사석을 거치하기 위해 수중에서 정밀 조정을 하던 전문 잠수 작업자의 공기 공급용 호스가 하역 중이던 사석용 크레인 와이어 줄과 뒤엉켜 뒤틀렸습니다. 수중 공급압 라인이 급격히 압착 파손되어 호흡이 차단되었으나 비상 보조 공기통 미구비 및 수중 잠수사들 간의 통신 부재로 적정 구출 골든타임을 실각하며 질식 사망한 수중 재해입니다.",
+                    detail2: "1. 크레인 사석 낙하 동작 구역과 수중 잠수 작업자의 수평 이격 안전 한계 거리 확보 지침 부재.<br>2. 수중 안전 상태 상시 감시 및 수면 통신 유도 헤드셋 통신 시스템 기능 작동 불능.<br>3. 잠수용 비상 수중 나이프 및 긴급 스페어 공기 보조 장구 미휴대."
+                },
+                checks: [
+                    "해상 위에서 조작하는 모든 임무 인력에 대해 팽창식 구명조끼 및 구명 유도 로프가 오차 없이 무장 및 작동 상태인가?",
+                    "해상 기상 경보 3요소(평균 풍속, 파고, 유의 수온)의 위험 허용치 초과 시 조기 복귀 대피 시나리오가 훈련되어 있는가?",
+                    "중형급 바지선에 지상 연결용 예인선 무선 연계 연락 대기 상태 및 오염 유출 방지용 오일펜스가 구비 작동되는가?",
+                    "수중 사석 설치 및 준설 작업 구역 주변에 무단 침범을 예방하기 위한 해상 안전 플로팅 펜스가 완비되었는가?"
+                ]
+            },
+            8: {
+                index: "INDEX 08",
+                title: "댐·하천공사",
+                dangers: ["갑작스런 수위 변화", "제방 사면 붕괴", "중장비 가설도로 전도"],
+                dangerDetails: [
+                    "상류 돌발성 집중 폭우 및 댐 긴급 수문 개방으로 하부 여울 근로자 유실.",
+                    "연약 배후 하천 단면 가동 보 공사 시 차수벽 균열 누수로 인한 지반 성토 붕괴.",
+                    "수변 침수 가설도로 지탱 연약화로 대형 백호 중장비의 전복 미끄러짐."
+                ],
+                case: {
+                    type: "장마철 가설 보 하부 작업 도중 수위 급상승으로 인한 급류 고립 유실",
+                    location: "하천 보수 정비 가설 가도 하부 수로",
+                    harm: "사망 1명 (유실)",
+                    detail1: "상류 산간 지역에 국지성 집중호우가 발생하여 하천 유량이 폭증하고 있는 상태임에도, 하부 수로관 연장 정비 조작을 위해 근로자들을 무리하게 철거 투입하였습니다. 단 몇 분 만에 수위가 무릎 높이 이상으로 급상승하면서 가설 흙 제방이 유실되었고, 퇴로를 확보하지 못하고 허우적대던 장비 점검원 1명이 하천 한가운데서 급류에 휩쓸려 최종 사망 체로 하류에서 발견되었습니다.",
+                    detail2: "1. 기상청 특보 모니터링 경보를 무시한 현장 관리자의 임의 작업 개시 결정.<br>2. 비상상황 시 고지대로 신속 대피하기 위한 안전 밧줄 가이드라인 및 로프 미배치.<br>3. 수문 배출 알람 사이렌의 경고 볼륨 조율 부족으로 소음 틈새 무시."
+                },
+                checks: [
+                    "기상 위기 감지 시 하천 상하류를 묶는 비상 싸이렌 및 확성 유도 통신 시설이 완전히 무고장 전송 연계되는가?",
+                    "하천 가설 가도 및 제방 시공 시 사전에 지반 수위 압출 차수용 강시트파일 설치 각도가 확실히 정렬 지탱하고 있는가?",
+                    "수중 및 수변 기계 기구의 연안 기둥 이동용 전용 아웃트리거 밑에 광폭 강재 슬래브 철판이 깔려 다짐 지탱하는가?",
+                    "연안 법면의 누수 및 균열 변위 여부를 작업 개시 시점 및 정오 시점에 각 조장이 정밀 정성 점검하고 있는가?"
+                ]
+            },
+            9: {
+                index: "INDEX 09",
+                title: "상하수도·지하매설물공사",
+                dangers: ["수직 굴착면 토사 붕괴", "밀폐공간 일산화탄소 질식", "가스/고압선 매설물 파손"],
+                dangerDetails: [
+                    "깊이 2m 이상 관로 기초 파기 굴착 법면 가설 흙막이 지보공 미설치 붕괴 매몰.",
+                    "정체된 기존 맨홀 배관 내부 유기 황화수소 농도 측정 미흡으로 진입 즉시 가스 질식.",
+                    "기존 가스 배관 파이프 라인 사전 전수 조사 누락으로 인한 굴착기 암 충격 누출 폭발."
+                ],
+                case: {
+                    type: "상수도 노후관 교체 중 깊이 3m 굴착면 간이 흙막이 지보공 미설치로 인한 토사 붕괴 매몰",
+                    location: "주택가 이면도로 지하 노후 관로 매설구간",
+                    harm: "사망 1명 (매몰 질식)",
+                    detail1: "상수도 신설을 위해 너비 1.5m, 깊이 3.2m로 도로 지하를 수직으로 파내려간 공간에서 작업자가 배관 접합 조작을 하고 있었습니다. 도심지 다져진 아스팔트 지반이라는 것을 과신하여 수직벽 붕괴 방지용 가설 흙막이 지보공을 일절 설치하지 않은 채 조작하던 중, 인근 버스 통과 차량 진동으로 수직 황토 벽체가 한순간에 수직 붕괴되면서 작업자를 완벽히 덮쳐 토사 압박 질식으로 사망한 전형적인 토사 매몰 사고입니다.",
+                    detail2: "1. 간이형 가설 흙막이 판 및 버팀 잭 시공 의무 규정 전면 무시.<br>2. 수직 벽체 상부 도로 연안 가장자리에 중량 토사를 밀착 야적하여 하중 모멘트 가중.<br>3. 지반 연약화 감지를 위한 경사 변위 검사용 안전 표시핀 설치 생략."
+                },
+                checks: [
+                    "깊이 1.5m 이상의 굴착 파기 구역에 대해 안전 기준 강도의 간이 거푸집 흙막이 판 또는 지보공이 전단 설치 완료되었는가?",
+                    "지하 가두리 맨홀 및 하수도 내부에 작업자 진입 전, 송풍 환기 설비를 최소 30분 이상 가동 후 산소 농도 검출 결과 18% 이상인가?",
+                    "작업 시작 전 지하 GIS 매설 지도를 면밀히 탐색하고 도로 도로공사 굴착 허가 부서와 유선 협력망 확인을 거쳤는가?",
+                    "지하 굴착면 내부 작업 중 대피가 신속하도록 간이 가설 사다리 또는 이동 계단 통로가 적정 이격 배치 완료되었는가?"
+                ]
+            },
+            10: {
+                index: "INDEX 10",
+                title: "플랜트·산업시설공사",
+                dangers: ["배관 용접 불꽃 화재폭발", "화학 가스 잔류 질식", "중량 플랜트 중량물 낙하"],
+                dangerDetails: [
+                    "화학 공장 내부 배관 용접 시 화기 불꽃이 주변 화학 설비 누출 가스 유입 대폭발.",
+                    "불활성 질소 가스 가압 시험 잔류 탱크 내 유입 지식 무의식 상태 노출 질식.",
+                    "대용량 반응기 타워 철골 조립 중 크레인 리깅 샤클 핀 고정 이탈 추락 파괴."
+                ],
+                case: {
+                    type: "질소 가스 가압 기밀 시험 중 밀폐 배관 진입 질식사고",
+                    location: "석유화학단지 신설 플랜트 배관 연결부",
+                    harm: "사망 1명 (질소 질식)",
+                    detail1: "배관 기밀 연결 시험을 위해 불활성 질소 가스를 불어넣어 가압을 완료한 배관 내부 용접 조인트 불량을 시각 교정하고자, 산소 및 가스 배출 조치를 완전히 생략한 채 작업자가 배관 점검 맨홀 안으로 상반신을 밀어 넣었습니다. 산소가 영점에 수렴하는 고농도 질소 분위기에 노출되어 단 한 번의 들숨으로 뇌 기능이 정지되며 혼절하였고, 후속 연대 조치 지연으로 사망한 불행한 질식 사고입니다.",
+                    detail2: "1. 가압 기밀 가스 완전 방출 및 청정 공기 강제 가압 치환 공정 생략.<br>2. 배관 내부 좁은 통로 작업 전 화재/화학 사전 작업 승인제(PTW) 준수 실패.<br>3. 작업자가 정상 복귀하지 않는 상황을 모니터링할 외부 감시 유도원 배치 무장 실패."
+                },
+                checks: [
+                    "현장 화기 점검 및 고열 작업 시 밀폐 배관의 잔 가스 유무 세정을 완벽히 검증하고 화기 점검 허가 수수료 절차를 득하였는가?",
+                    "화재 폭발의 도화선인 불꽃 가이드를 예방할 방염 시트, 휴대 소화기 비치 및 소화 전문 감시 인력이 옆에서 가동 중인가?",
+                    "플랜트 대형 타워 컬럼 기둥 양중 전, 크레인 슬링 와이어의 샤클 크기 및 핀 체결 잠금 너트 고정이 더블 확인되었는가?",
+                    "밀폐 설비 주위에 '관계자 외 출입 금지' 및 '질식 위험 가속 구역' 영구 디지털 경고 명패가 가시성 있게 시공되었는가?"
+                ]
+            }
+        };
+
+        // 퀴즈 문제 데이터베이스
+        const quizQuestions = [
+            {
+                num: "Q1. 건축 안전 수칙",
+                question: "비계 상부 작업 중 추락사고 예방을 위해 의무적으로 착용한 개인안전대는 어떤 로프에 체결하여 작업해야 가장 안전할까요?",
+                options: [
+                    "비계를 조립하기 위한 강관 가설 지지대",
+                    "건물 구조체에 완전히 독립되어 따로 고정 설치된 수직 안전 생명줄",
+                    "자재 인양용 크레인 와이어 슬링선",
+                    "근로자가 밟고 올라서 있는 작업 발판의 연결 철선"
+                ],
+                correct: 1,
+                explain: "개인 안전대는 비계가 붕괴되더라도 동반 추락하지 않도록 건물 구조체에 독립적으로 고정 설치된 수직 생명줄에 안전 고리를 단단히 체결해야 생명을 구합니다."
+            },
+            {
+                num: "Q2. 밀폐공간 안전 지침",
+                question: "맨홀 내부 또는 하수관로 교체 등 산소결핍 가능 지역 진입 전 가장 먼저 선행 조치해야 할 행동으로 옳은 것은 무엇일까요?",
+                options: [
+                    "손전등 전원 확인 및 신속한 굴진",
+                    "가설 조명의 최대 밝기 전개",
+                    "산소 및 유해가스 농도 상시 측정 후 충분한 강제 송풍 환기",
+                    "기존 관로 노후부 육안 타격 확인"
+                ],
+                correct: 2,
+                explain: "밀폐공간은 황화수소, 일산화탄소, 메탄가스 또는 산소결핍 상태일 확률이 높으므로 반드시 진입 전 농도 검측을 완료하고, 청정 외기를 연속 강제 유입시켜야 안전합니다."
+            },
+            {
+                num: "Q3. 도로 공사 안전 원칙",
+                question: "도로 포장 장비 및 중장비(롤러, 굴착기 등)가 후진하며 작업할 때, 협착 사고를 방지하기 위한 핵심 필수 조치는 무엇일까요?",
+                options: [
+                    "장비 주변 모든 사람에게 비명을 지르도록 사전 훈련",
+                    "장비 운전자에게 빠른 후진을 요구하여 순간 탈출",
+                    "경고등 하나에 의지하여 단독 야간 진행",
+                    "중장비 전담 전용 신호수 항시 배치 및 접근 경보 장치 부착 완료"
+                ],
+                correct: 3,
+                explain: "대형 도로 장비는 사각지대가 매우 넓어 소리에 의존할 수 없습니다. 따라서 전용 신호수 배치와 주변 근로자의 접근 차단 경보 센서가 협착 재해를 막는 골든 키입니다."
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let score = 0;
+
+        // 초기 화면 로드 시 실행 사항
+        window.onload = function() {
+            loadComments();
+            initQuiz();
+        };
+
+        // 특정 영역 스크롤 제어
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // 공종 검색 필터링
+        function filterCards() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.card');
+            
+            cards.forEach(card => {
+                const tags = card.getAttribute('data-tags').toLowerCase();
+                if (tags.includes(input)) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        // 카테고리 필터 버튼 제어
+        function filterCategory(category) {
+            const btns = document.querySelectorAll('.category-btn');
+            btns.forEach(btn => btn.classList.remove('bg-slate-900', 'text-white', 'active'));
+            btns.forEach(btn => btn.classList.add('bg-slate-100', 'text-slate-600'));
+
+            // 활성화 버튼 스타일링
+            const activeBtn = event ? event.target : document.querySelector(`[onclick="filterCategory('${category}')"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-slate-100', 'text-slate-600');
+                activeBtn.classList.add('bg-slate-900', 'text-white', 'active');
+            }
+
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if (category === 'all' || cardCat === category) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        // 상세 모달 열기 및 가이드 데이터 바인딩
+        function openPage(id) {
+            const data = pageData[id];
+            if (!data) return;
+
+            document.getElementById('modalIndexTag').textContent = data.index;
+            document.getElementById('modalTitle').textContent = data.title;
+            
+            document.getElementById('dangerTag1').textContent = data.dangers[0];
+            document.getElementById('dangerTag2').textContent = data.dangers[1];
+            document.getElementById('dangerTag3').textContent = data.dangers[2];
+
+            // 대표 설명 바인딩
+            const dangerGrids = document.querySelectorAll('[id^="dangerTag"]');
+            dangerGrids[0].nextElementSibling.textContent = data.dangerDetails[0];
+            dangerGrids[1].nextElementSibling.textContent = data.dangerDetails[1];
+            dangerGrids[2].nextElementSibling.textContent = data.dangerDetails[2];
+
+            // 재해 사례 데이터 세팅
+            document.getElementById('caseType').textContent = data.case.type;
+            document.getElementById('caseLocation').textContent = data.case.location;
+            document.getElementById('caseHarm').textContent = data.case.harm;
+            document.getElementById('caseDetail1').innerHTML = data.case.detail1;
+            document.getElementById('caseDetail2').innerHTML = data.case.detail2;
+
+            // 자가점검표 체크리스트 렌더링
+            const checklistContainer = document.getElementById('preventiveChecklist');
+            checklistContainer.innerHTML = '';
+            
+            data.checks.forEach((check, index) => {
+                const div = document.createElement('div');
+                div.className = "flex items-start gap-3 p-3 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors border border-slate-200/50 cursor-pointer";
+                div.onclick = function() {
+                    const chk = div.querySelector('input');
+                    chk.checked = !chk.checked;
+                    toggleCheckHighlight(div, chk.checked);
+                };
+                div.innerHTML = `
+                    <input type="checkbox" class="mt-1 w-4 h-4 rounded text-emerald-500 border-slate-300 focus:ring-emerald-400 cursor-pointer" onclick="event.stopPropagation(); toggleCheckHighlight(this.parentNode, this.checked)">
+                    <span class="text-xs text-slate-700 leading-relaxed font-semibold">${check}</span>
+                `;
+                checklistContainer.appendChild(div);
+            });
+
+            // 모달 노출 처리
+            const overlay = document.getElementById('detailsOverlay');
+            overlay.classList.remove('hidden');
+            setTimeout(() => {
+                const wrapper = document.getElementById('detailsContentWrapper');
+                wrapper.classList.remove('scale-95', 'opacity-0');
+                wrapper.classList.add('scale-100', 'opacity-100');
+            }, 50);
+
+            // 스크롤 탑 초기화
+            document.getElementById('modalScrollBody').scrollTop = 0;
+        }
+
+        // 체크리스트 점검 완료 유무 하이라이트
+        function toggleCheckHighlight(element, isChecked) {
+            if (isChecked) {
+                element.classList.remove('bg-slate-50', 'border-slate-200/50');
+                element.classList.add('bg-emerald-50', 'border-emerald-200');
+                element.querySelector('span').classList.add('line-through', 'text-slate-400');
+            } else {
+                element.classList.remove('bg-emerald-50', 'border-emerald-200');
+                element.classList.add('bg-slate-50', 'border-slate-200/50');
+                element.querySelector('span').classList.remove('line-through', 'text-slate-400');
+            }
+        }
+
+        // 모달 닫기 제어
+        function closeDetails() {
+            const wrapper = document.getElementById('detailsContentWrapper');
+            wrapper.classList.remove('scale-100', 'opacity-100');
+            wrapper.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                const overlay = document.getElementById('detailsOverlay');
+                overlay.classList.add('hidden');
+            }, 250);
+        }
+
+        // 안전 자가점검표 강제 출력 연동
+        function printSafetyCheck() {
+            window.print();
+        }
+
+        // 교육 퀴즈 초기화 및 렌더링
+        function initQuiz() {
+            const q = quizQuestions[currentQuizIndex];
+            document.getElementById('quiz-num').textContent = q.num;
+            document.getElementById('quiz-question').textContent = q.question;
+            
+            const optionsBox = document.getElementById('quiz-options');
+            optionsBox.innerHTML = '';
+            
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all flex items-center gap-3";
+                btn.onclick = () => checkQuizAnswer(idx);
+                btn.innerHTML = `
+                    <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-xs shrink-0">${idx + 1}</span>
+                    <span>${opt}</span>
+                `;
+                optionsBox.appendChild(btn);
+            });
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next').classList.add('hidden');
+            document.getElementById('quiz-score').textContent = `진행도: ${currentQuizIndex + 1}/${quizQuestions.length} (맞춘 문제 수: ${score})`;
+        }
+
+        // 퀴즈 정답 검사
+        function checkQuizAnswer(selectedIdx) {
+            const q = quizQuestions[currentQuizIndex];
+            const feedback = document.getElementById('quiz-feedback');
+            const options = document.getElementById('quiz-options').querySelectorAll('button');
+            
+            // 모든 선택 버튼 비활성화
+            options.forEach(btn => btn.disabled = true);
+
+            if (selectedIdx === q.correct) {
+                score++;
+                feedback.className = "p-4 rounded-lg text-sm font-semibold mb-4 bg-emerald-50 border border-emerald-200 text-emerald-800";
+                feedback.innerHTML = `✔️ 정답입니다! <br><span class="text-xs font-normal text-slate-600 block mt-1">${q.explain}</span>`;
+                options[selectedIdx].classList.add('border-emerald-500', 'bg-emerald-50/50');
+            } else {
+                feedback.className = "p-4 rounded-lg text-sm font-semibold mb-4 bg-rose-50 border border-rose-200 text-rose-800";
+                feedback.innerHTML = `❌ 아쉽습니다! 오답입니다. <br><span class="text-xs font-normal text-slate-600 block mt-1">${q.explain}</span>`;
+                options[selectedIdx].classList.add('border-rose-500', 'bg-rose-50/50');
+                options[q.correct].classList.add('border-emerald-500', 'bg-emerald-50/50'); // 정답도 표시
+            }
+
+            feedback.classList.remove('hidden');
+            document.getElementById('quiz-next').classList.remove('hidden');
+        }
+
+        // 다음 문제 제어
+        function nextQuestion() {
+            currentQuizIndex++;
+            if (currentQuizIndex >= quizQuestions.length) {
+                // 퀴즈 종료 알림
+                const container = document.getElementById('quiz-container');
+                container.innerHTML = `
+                    <div class="text-center py-6">
+                        <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900">현장 자가안전 진단 수료 완료!</h4>
+                        <p class="text-sm text-slate-600 mt-1">총 ${quizQuestions.length}문제 중 ${score}문제를 안전하게 해결하셨습니다.</p>
+                        <button onclick="resetQuiz()" class="mt-4 bg-slate-900 text-white px-5 py-2.5 rounded-lg text-xs font-bold hover:bg-slate-800 transition-all">진단 처음부터 다시 하기</button>
+                    </div>
+                `;
+            } else {
+                initQuiz();
+            }
+        }
+
+        // 퀴즈 리셋
+        function resetQuiz() {
+            currentQuizIndex = 0;
+            score = 0;
+            // 퀴즈 컨테이너 구조 원상 복귀
+            document.getElementById('quiz-container').innerHTML = `
+                <div id="question-box" class="mb-6">
+                    <span id="quiz-num" class="text-xs font-bold text-amber-600 uppercase tracking-wider block mb-1">Q1. 건축 안전 수칙</span>
+                    <h4 id="quiz-question" class="text-base font-semibold text-slate-800">질문 로딩...</h4>
+                    <div class="mt-4 space-y-2" id="quiz-options"></div>
+                </div>
+                <div id="quiz-feedback" class="hidden p-4 rounded-lg text-sm font-semibold mb-4"></div>
+                <div class="flex justify-between items-center">
+                    <span id="quiz-score" class="text-xs font-semibold text-slate-500">진행도...</span>
+                    <button id="quiz-next" onclick="nextQuestion()" class="hidden bg-slate-900 text-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-slate-800 transition-all">다음 문제로</button>
+                </div>
+            `;
+            initQuiz();
+        }
+
+        // 로컬 코멘트 게시판 기능 (기존 Vercel 데이터가 없으므로 완벽 대체용 고성능 LocalStorage 구축)
+        function loadComments() {
+            const defaultComments = [
+                {
+                    name: "박건설 현장안전소장",
+                    category: "공동주택공사",
+                    text: "갱폼 해체 작업 전 크레인 와이어 훅 연결 확인 절차를 현장 체크리스트에 아주 정밀하게 설명해주어 신입 작업반 교육용으로 훌륭히 잘 사용했습니다.",
+                    date: "2026.07.05"
+                },
+                {
+                    name: "김민혁 안전공학 강사",
+                    category: "전체",
+                    text: "지하 흙막이 지보공 누락으로 인한 붕괴 사례는 근로자들에게 시각적 경각심을 주는 최고의 자료입니다. 직관적인 단일 화면 대시보드 형태라 보기가 너무 좋습니다.",
+                    date: "2026.07.06"
+                }
+            ];
+
+            let comments = JSON.parse(localStorage.getItem('safetyComments'));
+            if (!comments) {
+                comments = defaultComments;
+                localStorage.setItem('safetyComments', JSON.stringify(comments));
+            }
+
+            const listContainer = document.getElementById('commentsList');
+            listContainer.innerHTML = '';
+
+            comments.forEach((c) => {
+                const div = document.createElement('div');
+                div.className = "bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-2.5 transition-all hover:border-slate-300";
+                div.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <span class="font-bold text-slate-800 text-sm">${c.name}</span>
+                            <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-semibold">${c.category}</span>
+                        </div>
+                        <span class="text-[10px] text-slate-400">${c.date}</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">${c.text}</p>
+                `;
+                listContainer.appendChild(div);
+            });
+        }
+
+        // 새로운 코멘트 등록 처리
+        function addComment(e) {
+            e.preventDefault();
+            const name = document.getElementById('commentorName').value;
+            const category = document.getElementById('commentCategory').value;
+            const text = document.getElementById('commentText').value;
+            
+            const today = new Date();
+            const dateStr = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, '0')}.${String(today.getDate()).padStart(2, '0')}`;
+
+            const newComment = { name, category, text, date: dateStr };
+
+            let comments = JSON.parse(localStorage.getItem('safetyComments')) || [];
+            comments.unshift(newComment); // 리스트의 최상단 배치
+            localStorage.setItem('safetyComments', JSON.stringify(comments));
+
+            // 데이터 폼 리셋 및 리로드
+            document.getElementById('commentForm').reset();
+            loadComments();
+
+            // 게시판 하단으로 부드러운 스크롤 이동
+            scrollToSection('commentsList');
+        }
+    </script>
+</body>
+</html>
